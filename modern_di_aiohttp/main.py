@@ -24,7 +24,11 @@ _CONNECTION_PROVIDERS = (aiohttp_request_provider, aiohttp_websocket_provider)
 # Root container on the aiohttp application (typed key, aiohttp >= 3.9).
 _DI_CONTAINER_APP_KEY: "web.AppKey[Container]" = web.AppKey("modern_di_container", Container)
 # Per-connection child container, stashed on the request's dict interface.
-_CONTAINER_REQUEST_KEY = "modern_di_child_container"
+_CONTAINER_REQUEST_KEY = (
+    web.RequestKey("modern_di_child_container", Container)
+    if hasattr(web, "RequestKey")
+    else "modern_di_child_container"
+)
 
 
 def fetch_di_container(app: web.Application) -> Container:
